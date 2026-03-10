@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grandeur Hotels — Reservations</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+<header>
+<div class="header-ornament">
+<div class="ornament-line"></div>
+<div class="ornament-diamond"></div>
+<div class="ornament-line right"></div>
+</div>
+
+<h1 class="brand">Grand<span>eur</span> Hotels</h1>
+<p class="tagline">Luxury Reservations & Room Management</p>
+</header>
+
+<section class="booking-section">
+
+<p class="section-sub">New Reservation</p>
+<h2 class="section-title">Book a Room</h2>
+
+<div class="booking-card">
+
+<div class="form-grid">
+
+<div class="field">
+<label for="customer">Guest Name</label>
+<input type="text" id="customer" placeholder="Full name"/>
+</div>
+
+<div class="field">
+<label for="phone">Contact Number</label>
+<input type="tel" id="phone" placeholder="+91 00000 00000"/>
+</div>
+
+<!-- CITY ADDED -->
+<div class="field">
+<label for="city">City</label>
+<select id="city">
+<option value="">Select City</option>
+<option>Vadodara</option>
+<option>Ahmedabad</option>
+<option>Mumbai</option>
+<option>Delhi</option>
+</select>
+</div>
+
+<div class="field">
+<label for="area">Area</label>
+<select id="area">
+<option value="">Select Area</option>
+<option>City Center</option>
+<option>Railway Station</option>
+<option>Airport Area</option>
+<option>Beach Road</option>
+</select>
+</div>
+
+<div class="field">
+<label for="hotel">Hotel</label>
+<select id="hotel">
+<option value="">Select Hotel</option>
+</select>
+</div>
+
+<div class="field">
+<label for="ac">Room Climate</label>
+<select id="ac">
+<option value="">AC Type</option>
+<option value="AC">Air Conditioned</option>
+<option value="Non-AC">Non Air Conditioned</option>
+</select>
+</div>
+
+<div class="field">
+<label for="room">Room Category</label>
+<select id="room">
+<option value="">Room Type</option>
+<option value="Deluxe">Deluxe</option>
+<option value="Non-Deluxe">Standard</option>
+</select>
+</div>
+
+<div class="field">
+<label for="days">Duration (Nights)</label>
+<input type="number" id="days" placeholder="Number of nights" min="1"/>
+</div>
+
+</div>
+
+
+<div class="price-preview hidden" id="pricePreview">
+
+<div>
+<div class="price-preview-label">Estimated Total</div>
+<div class="price-preview-breakdown" id="priceBreakdown"></div>
+</div>
+
+<div class="price-preview-amount" id="previewAmount">₹0</div>
+
+</div>
+
+
+<div class="form-actions">
+<span class="booking-count">Total Bookings: <strong id="countDisplay">0</strong></span>
+
+<button class="btn-book" onclick="bookRoom()">
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M12 5v14M5 12l7 7 7-7"/>
+</svg>
+
+Confirm Booking
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<div class="stats-bar" id="statsBar" style="display:none">
+
+<div class="stat">
+<span class="stat-value" id="statTotal">0</span>
+<span class="stat-label">Bookings</span>
+</div>
+
+<div class="stat">
+<span class="stat-value" id="statRevenue">₹0</span>
+<span class="stat-label">Total Revenue</span>
+</div>
+
+<div class="stat">
+<span class="stat-value" id="statNights">0</span>
+<span class="stat-label">Total Nights</span>
+</div>
+
+<div class="stat">
+<span class="stat-value" id="statAvg">₹0</span>
+<span class="stat-label">Avg. Per Booking</span>
+</div>
+
+</div>
+
+
+<section class="records-section">
+
+<p class="section-sub">All Reservations</p>
+<h2 class="section-title">Booking Records</h2>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>#</th>
+<th>Guest</th>
+<th>Phone</th>
+<th>City</th>
+<th>Area</th>
+<th>Hotel</th>
+<th>Climate</th>
+<th>Category</th>
+<th>Nights</th>
+<th>Total</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="bookingList"></tbody>
+
+</table>
+
+
+<div class="empty-state" id="emptyState">
+
+<div class="empty-icon">🏨</div>
+<p>No reservations yet. Book your first room above.</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+©Grandeur Hotels — All rights reserved
+
+</footer>
+
+</div>
+
+
+<div class="toast" id="toast">
+
+<div class="toast-title" id="toastTitle">Success</div>
+<div id="toastMsg"></div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
